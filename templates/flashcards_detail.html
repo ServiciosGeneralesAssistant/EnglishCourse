@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Flashcards - Nivel {{ level }} - Ingles Fluido{% endblock %}
+{% block content %}
+<a href="/flashcards" class="text-sm text-indigo-700 hover:underline">&larr; Volver a niveles</a>
+<h1 class="text-2xl font-bold mb-1 mt-2">Flashcards - Nivel {{ level }}</h1>
+<p id="flashcard-counter" class="text-slate-500 mb-4">Cargando...</p>
+
+{% if not deck %}
+<div class="bg-white rounded-lg shadow p-8 text-center">
+    <p class="text-slate-500">Todavia no hay palabras cargadas en este nivel.</p>
+</div>
+{% else %}
+<div id="flashcard" onclick="flipFlashcard()"
+    class="bg-white rounded-lg shadow p-10 text-center cursor-pointer select-none min-h-[220px] flex flex-col items-center justify-center hover:shadow-md">
+    <p id="flashcard-category" class="text-xs uppercase tracking-wide text-slate-400 mb-3"></p>
+    <p id="flashcard-main" class="text-3xl font-bold mb-2"></p>
+    <p id="flashcard-sub" class="text-slate-500"></p>
+    <p class="text-xs text-slate-400 mt-6">(Toca la tarjeta para voltearla)</p>
+</div>
+
+<div class="flex flex-wrap gap-3 justify-center mt-5">
+    <button type="button" onclick="prevFlashcard()"
+        class="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-medium hover:bg-slate-300">
+        &larr; Anterior
+    </button>
+    <button type="button" onclick="speakFlashcardFront()"
+        class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg font-medium hover:bg-indigo-200">
+        Escuchar
+    </button>
+    <button type="button" onclick="flipFlashcard()"
+        class="bg-amber-100 text-amber-800 px-4 py-2 rounded-lg font-medium hover:bg-amber-200">
+        Voltear
+    </button>
+    <button type="button" onclick="shuffleFlashcards()"
+        class="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-medium hover:bg-slate-300">
+        Mezclar
+    </button>
+    <button type="button" onclick="nextFlashcard()"
+        class="bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-800">
+        Siguiente &rarr;
+    </button>
+</div>
+
+<script>
+    initFlashcards({{ deck|tojson }});
+</script>
+{% endif %}
+{% endblock %}

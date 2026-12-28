@@ -131,3 +131,71 @@ function sendSpeakingResult(phraseId, heardText, score) {
             }
         });
 }
+
+// --- Flashcards de vocabulario -----------------------------------------
+let _flashDeck = [];
+let _flashIndex = 0;
+let _flashFlipped = false;
+
+function initFlashcards(deck) {
+    _flashDeck = deck || [];
+    _flashIndex = 0;
+    _flashFlipped = false;
+    renderFlashcard();
+}
+
+function renderFlashcard() {
+    if (!_flashDeck.length) return;
+    const card = _flashDeck[_flashIndex];
+    const counterEl = document.getElementById("flashcard-counter");
+    const categoryEl = document.getElementById("flashcard-category");
+    const mainEl = document.getElementById("flashcard-main");
+    const subEl = document.getElementById("flashcard-sub");
+
+    counterEl.textContent = (_flashIndex + 1) + " / " + _flashDeck.length;
+
+    if (_flashFlipped) {
+        categoryEl.textContent = "Espanol";
+        mainEl.textContent = card.meaning_es;
+        subEl.textContent = card.example_es;
+    } else {
+        categoryEl.textContent = card.category + (card.forms ? " (" + card.forms + ")" : "");
+        mainEl.textContent = card.word;
+        subEl.textContent = card.example_en;
+    }
+}
+
+function flipFlashcard() {
+    _flashFlipped = !_flashFlipped;
+    renderFlashcard();
+}
+
+function speakFlashcardFront() {
+    if (!_flashDeck.length) return;
+    const card = _flashDeck[_flashIndex];
+    speak(_flashFlipped ? card.example_en : card.word);
+}
+
+function nextFlashcard() {
+    if (!_flashDeck.length) return;
+    _flashIndex = (_flashIndex + 1) % _flashDeck.length;
+    _flashFlipped = false;
+    renderFlashcard();
+}
+
+function prevFlashcard() {
+    if (!_flashDeck.length) return;
+    _flashIndex = (_flashIndex - 1 + _flashDeck.length) % _flashDeck.length;
+    _flashFlipped = false;
+    renderFlashcard();
+}
+
+function shuffleFlashcards() {
+    for (let i = _flashDeck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [_flashDeck[i], _flashDeck[j]] = [_flashDeck[j], _flashDeck[i]];
+    }
+    _flashIndex = 0;
+    _flashFlipped = false;
+    renderFlashcard();
+}

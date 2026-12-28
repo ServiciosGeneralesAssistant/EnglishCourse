@@ -5,7 +5,7 @@ from fastapi.staticfiles import StaticFiles
 
 from database import get_connection, init_schema
 from paths import STATIC_DIR
-from routers import dashboard, practice, listening, speaking, levels, conversations, phonics, reading, writing, grammar, vocab
+from routers import dashboard, practice, listening, speaking, levels, conversations, phonics, reading, writing, grammar, vocab, flashcards
 
 app = FastAPI(title="Ingles Fluido")
 
@@ -22,6 +22,7 @@ app.include_router(reading.router)
 app.include_router(writing.router)
 app.include_router(grammar.router)
 app.include_router(vocab.router)
+app.include_router(flashcards.router)
 
 
 @app.on_event("startup")
