@@ -6,7 +6,10 @@ el mismo contra una respuesta modelo, como se haria con un cuaderno de
 ejercicios de academia.
 
 Tipos de ejercicio:
-- "completar": una oracion con un espacio en blanco (gramatica/vocabulario)
+- "completar": una oracion con un espacio en blanco (gramatica/vocabulario).
+  Si trae 2+ opciones en word_bank, se autodetecta cual es la correcta
+  (campo derivado "correct_option") y se muestra como seleccion simple
+  con correccion inmediata, en vez de texto libre.
 - "traducir": una oracion (o modismo) en espanol para traducir al ingles
 - "responder": una pregunta abierta en ingles para practicar escritura libre
 
@@ -128,4 +131,58 @@ EXERCISES = [
     {"id": 96, "level": "C2", "type": "responder", "topic": "resumir", "instruction": "Resume con tus propias palabras.", "prompt": "Summarize, in your own words, the main idea of a book or article you've read recently.", "word_bank": [], "model_answer": "The article I read explained how small daily habits compound over time to produce significant results, arguing that consistency matters more than intensity when it comes to personal growth."},
     {"id": 97, "level": "C2", "type": "responder", "topic": "opinion matizada", "instruction": "Escribe un parrafo mostrando ambos lados de un tema.", "prompt": "Write a nuanced opinion on a topic where you can see both sides.", "word_bank": [], "model_answer": "While artificial intelligence raises real concerns about job displacement, it also has the potential to eliminate repetitive tasks and free people up for more creative work, provided the transition is managed responsibly."},
     {"id": 98, "level": "C2", "type": "responder", "topic": "reflexion", "instruction": "Reflexiona sobre tu propio aprendizaje.", "prompt": "Reflect on how learning English has changed the way you think.", "word_bank": [], "model_answer": "Learning English has pushed me to think in different structures and consider ideas from other cultures, which has made me more flexible in how I express and even conceive my thoughts."},
+
+    # ================ SELECCION SIMPLE (opcion multiple) ================
+    # Mismo tipo "completar", pero con 2+ opciones en word_bank: se
+    # muestran como radio buttons y se autocorrigen al toque (ver
+    # _find_correct_option mas abajo).
+    {"id": 99, "level": "0", "type": "completar", "topic": "pronombres", "instruction": "Elegi la opcion correcta.", "prompt": "___ is my brother.", "word_bank": ["He", "Him", "His"], "model_answer": "He is my brother."},
+    {"id": 100, "level": "0", "type": "completar", "topic": "plural", "instruction": "Elegi la opcion correcta.", "prompt": "I have two ___.", "word_bank": ["cat", "cats", "catses"], "model_answer": "I have two cats."},
+    {"id": 101, "level": "0", "type": "completar", "topic": "articulos", "instruction": "Elegi la opcion correcta.", "prompt": "She has ___ apple.", "word_bank": ["a", "an", "the"], "model_answer": "She has an apple."},
+    {"id": 102, "level": "A1", "type": "completar", "topic": "presente simple - tercera persona", "instruction": "Elegi la opcion correcta.", "prompt": "He ___ (play) soccer on weekends.", "word_bank": ["play", "plays", "playing"], "model_answer": "He plays soccer on weekends."},
+    {"id": 103, "level": "A1", "type": "completar", "topic": "preposiciones de lugar", "instruction": "Elegi la opcion correcta.", "prompt": "The keys are ___ the table.", "word_bank": ["on", "in", "at"], "model_answer": "The keys are on the table."},
+    {"id": 104, "level": "A1", "type": "completar", "topic": "pasado simple - be", "instruction": "Elegi la opcion correcta.", "prompt": "They ___ at the party last night.", "word_bank": ["was", "were", "are"], "model_answer": "They were at the party last night."},
+    {"id": 105, "level": "A2", "type": "completar", "topic": "comparativos", "instruction": "Elegi la opcion correcta.", "prompt": "This book is ___ than that one.", "word_bank": ["interesting", "more interesting", "most interesting"], "model_answer": "This book is more interesting than that one."},
+    {"id": 106, "level": "A2", "type": "completar", "topic": "pasado continuo", "instruction": "Elegi la opcion correcta.", "prompt": "I ___ (watch) TV when you called.", "word_bank": ["watched", "was watching", "watch"], "model_answer": "I was watching TV when you called."},
+    {"id": 107, "level": "A2", "type": "completar", "topic": "futuro con going to", "instruction": "Elegi la opcion correcta.", "prompt": "We ___ (go) to the beach tomorrow.", "word_bank": ["go", "going to go", "are going to go"], "model_answer": "We are going to go to the beach tomorrow."},
+    {"id": 108, "level": "B1", "type": "completar", "topic": "presente perfecto", "instruction": "Elegi la opcion correcta.", "prompt": "I ___ (never/be) to Japan.", "word_bank": ["never been", "have never been", "has never been"], "model_answer": "I have never been to Japan."},
+    {"id": 109, "level": "B1", "type": "completar", "topic": "voz pasiva", "instruction": "Elegi la opcion correcta.", "prompt": "The letter ___ (send) yesterday.", "word_bank": ["sent", "was sent", "is sent"], "model_answer": "The letter was sent yesterday."},
+    {"id": 110, "level": "B1", "type": "completar", "topic": "primer condicional", "instruction": "Elegi la opcion correcta.", "prompt": "If it rains, I ___ (stay) home.", "word_bank": ["stay", "will stay", "stayed"], "model_answer": "If it rains, I will stay home."},
+    {"id": 111, "level": "B2", "type": "completar", "topic": "segundo condicional", "instruction": "Elegi la opcion correcta.", "prompt": "If I ___ (have) more time, I would travel more.", "word_bank": ["have", "had", "will have"], "model_answer": "If I had more time, I would travel more."},
+    {"id": 112, "level": "B2", "type": "completar", "topic": "discurso indirecto", "instruction": "Elegi la opcion correcta.", "prompt": "She said she ___ (be) tired.", "word_bank": ["is", "was", "be"], "model_answer": "She said she was tired."},
+    {"id": 113, "level": "B2", "type": "completar", "topic": "voz pasiva - presente perfecto", "instruction": "Elegi la opcion correcta.", "prompt": "The project ___ (complete) already.", "word_bank": ["has been completed", "is completed", "completed"], "model_answer": "The project has been completed already."},
+    {"id": 114, "level": "C1", "type": "completar", "topic": "tercer condicional", "instruction": "Elegi la opcion correcta.", "prompt": "If she had studied, she ___ (pass) the exam.", "word_bank": ["would pass", "would have passed", "passed"], "model_answer": "If she had studied, she would have passed the exam."},
+    {"id": 115, "level": "C1", "type": "completar", "topic": "inversion", "instruction": "Elegi la opcion correcta.", "prompt": "___ such dedication.", "word_bank": ["I rarely see", "Rarely do I see", "Rarely I see"], "model_answer": "Rarely do I see such dedication."},
+    {"id": 116, "level": "C1", "type": "completar", "topic": "subjuntivo", "instruction": "Elegi la opcion correcta.", "prompt": "It is essential that he ___ on time.", "word_bank": ["being", "was", "be"], "model_answer": "It is essential that he be on time."},
+    {"id": 117, "level": "C2", "type": "completar", "topic": "condicional mixto", "instruction": "Elegi la opcion correcta.", "prompt": "If I ___ (take) that job, I would be living in London now.", "word_bank": ["took", "had taken", "have taken"], "model_answer": "If I had taken that job, I would be living in London now."},
+    {"id": 118, "level": "C2", "type": "completar", "topic": "estructuras enfaticas", "instruction": "Elegi la opcion correcta.", "prompt": "___ was John who solved the problem.", "word_bank": ["It", "This", "There"], "model_answer": "It was John who solved the problem."},
+    {"id": 119, "level": "C2", "type": "completar", "topic": "subjuntivo formal", "instruction": "Elegi la opcion correcta.", "prompt": "The committee insists that the report ___ (submit) by Friday.", "word_bank": ["is submitted", "be submitted", "was submitted"], "model_answer": "The committee insists that the report be submitted by Friday."},
 ]
+
+
+# --- Seleccion simple con autocorreccion --------------------------------
+# Los ejercicios "completar" con word_bank ya tienen las opciones listas
+# para mostrarse como seleccion simple (radio buttons) en vez de texto
+# libre. En vez de duplicar informacion agregando un campo "respuesta
+# correcta" a mano (riesgo de que quede desincronizado de model_answer),
+# la derivamos automaticamente: la opcion del word_bank que aparece como
+# palabra/frase completa dentro de model_answer es la correcta.
+import re
+
+
+def _find_correct_option(word_bank, model_answer):
+    # ordenamos de la opcion mas larga a la mas corta: evita que una
+    # opcion corta (ej. "is") "gane" por error cuando en realidad la
+    # correcta es una frase mas larga que la contiene (ej. "was sent").
+    for option in sorted(word_bank, key=len, reverse=True):
+        pattern = r"\b" + re.escape(option) + r"\b"
+        if re.search(pattern, model_answer, re.IGNORECASE):
+            return option
+    return None
+
+
+for _ex in EXERCISES:
+    if _ex["type"] == "completar" and len(_ex["word_bank"]) >= 2:
+        _ex["correct_option"] = _find_correct_option(_ex["word_bank"], _ex["model_answer"])
+    else:
+        _ex["correct_option"] = None

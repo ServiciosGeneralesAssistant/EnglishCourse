@@ -199,3 +199,24 @@ function shuffleFlashcards() {
     _flashFlipped = false;
     renderFlashcard();
 }
+
+// --- Escritura: seleccion simple con correccion inmediata ---------------
+function checkChoice(exerciseId, correctValue) {
+    const selector = 'input[name="choice-' + exerciseId + '"]:checked';
+    const selected = document.querySelector(selector);
+    const feedbackEl = document.getElementById("feedback-" + exerciseId);
+
+    if (!selected) {
+        feedbackEl.textContent = "Elegi una opcion primero.";
+        feedbackEl.className = "text-sm font-semibold mb-3 text-amber-600";
+        return;
+    }
+
+    if (selected.value === correctValue) {
+        feedbackEl.textContent = "Correcto!";
+        feedbackEl.className = "text-sm font-semibold mb-3 text-emerald-600";
+    } else {
+        feedbackEl.textContent = "Incorrecto. La respuesta correcta es: " + correctValue;
+        feedbackEl.className = "text-sm font-semibold mb-3 text-rose-600";
+    }
+}
