@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Verbos - Ingles Fluido{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">Verbos: presente, pasado y participio</h1>
+<p class="text-slate-500 mb-6">
+    Cada verbo con sus 3 formas y un boton de audio independiente para
+    cada una, asi practicas la pronunciacion de los cambios de tiempo.
+</p>
+<div class="grid gap-3">
+    {% for lvl in overview %}
+    <a href="/verbs/{{ lvl.level }}" class="block bg-white rounded-lg shadow p-4 hover:shadow-md {% if lvl.count == 0 %}opacity-50 pointer-events-none{% endif %}">
+        <div class="flex justify-between items-center">
+            <h2 class="font-bold">Nivel {{ lvl.level }}</h2>
+            <span class="text-sm text-slate-500">{{ lvl.count }} verbos</span>
+        </div>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}
