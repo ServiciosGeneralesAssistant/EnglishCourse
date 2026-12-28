@@ -18,14 +18,21 @@
         {% endif %}
     </div>
 
-    <div class="flex gap-3">
+    <div class="flex gap-3 flex-wrap">
         <button type="button" onclick='speak({{ phrase["english"]|tojson }})'
             class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg font-medium hover:bg-indigo-200">
             Escuchar modelo de nuevo
+        </button>
+        <button type="button" id="record-btn"
+            onclick='startSpeaking({{ phrase["id"] }}, {{ phrase["english"]|tojson }})'
+            class="bg-rose-500 text-white px-4 py-2 rounded-lg font-medium hover:bg-rose-600">
+            Grabar de nuevo
         </button>
         <button hx-get="/speaking/next" hx-target="#speaking-container" hx-swap="innerHTML"
             class="bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-800">
             Siguiente frase
         </button>
     </div>
+
+    <p id="speaking-status" class="text-sm text-slate-500 min-h-[1.5rem] mt-3"></p>
 </div>
