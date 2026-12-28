@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ passage.title_en }} - Ingles Fluido{% endblock %}
+{% block content %}
+<a href="/reading" class="text-sm text-indigo-700 hover:underline">&larr; Volver a lecturas</a>
+
+<div class="bg-white rounded-lg shadow p-6 mt-3">
+    <p class="text-xs uppercase tracking-wide text-slate-400 mb-1">{{ passage.level }} - {{ passage.category }}</p>
+    <h1 class="text-2xl font-bold mb-1">{{ passage.title_en }}</h1>
+    <p class="text-slate-500 mb-4">{{ passage.title_es }}</p>
+
+    <button type="button" onclick='speak({{ passage.paragraph_en|tojson }})'
+        class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg mb-2 font-medium hover:bg-indigo-200">
+        Escuchar todo el parrafo
+    </button>
+    <p class="text-sm text-slate-400 mb-4">Toca cualquier palabra del texto para escuchar como se pronuncia.</p>
+
+    <p class="text-lg leading-loose mb-6">
+        {% for token in tokens %}<span onclick='speak({{ token.speak|tojson }})'
+            class="cursor-pointer hover:bg-amber-200 hover:text-amber-900 rounded px-0.5">{{ token.display }}</span> {% endfor %}
+    </p>
+
+    <button type="button" onclick="document.getElementById('translation').classList.toggle('hidden')"
+        class="text-sm text-slate-500 underline">
+        Mostrar / ocultar traduccion
+    </button>
+    <div id="translation" class="hidden border-t pt-4 mt-3">
+        <p class="text-slate-700">{{ passage.paragraph_es }}</p>
+    </div>
+</div>
+{% endblock %}

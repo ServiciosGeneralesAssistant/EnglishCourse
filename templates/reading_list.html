@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Lecturas - Ingles Fluido{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">Lecturas</h1>
+<p class="text-slate-500 mb-6">
+    Parrafos para practicar comprension lectora: cultura general, historia,
+    politica e historias biblicas. Toca cualquier palabra del texto para
+    escuchar como se pronuncia.
+</p>
+<div class="grid gap-3">
+    {% for p in passages %}
+    <a href="/reading/{{ p.id }}" class="block bg-white rounded-lg shadow p-4 hover:shadow-md">
+        <div class="flex justify-between items-center mb-1 flex-wrap gap-1">
+            <h2 class="font-bold">{{ p.title_en }}</h2>
+            <span class="text-xs uppercase tracking-wide text-slate-400">{{ p.level }} - {{ p.category }}</span>
+        </div>
+        <p class="text-sm text-slate-500">{{ p.title_es }}</p>
+    </a>
+    {% endfor %}
+</div>
+{% endblock %}
