@@ -93,7 +93,45 @@
     </table>
 </div>
 
-<h2 class="text-xl font-bold mb-3">4. Sonidos dificiles para hispanohablantes</h2>
+<h2 class="text-xl font-bold mb-3">4. Diptongos e hiatos: combinaciones de vocales</h2>
+<p class="text-slate-500 mb-3 text-sm">
+    Cuando 2 vocales quedan juntas en una palabra, casi siempre forman un
+    <b>diptongo</b> (un solo sonido deslizante, en una sola silaba, ej:
+    "rain" suena de un tiron). En algunas palabras especificas esas mismas
+    2 vocales se separan en <b>hiato</b> (cada una en su propia silaba, ej:
+    "create" se dice "cre-ate", 2 silabas). Estan agrupadas por la primera
+    vocal de la combinacion.
+</p>
+<div class="grid gap-4 mb-8">
+    {% for group in diphthongs %}
+    <div class="bg-white rounded-lg shadow p-4">
+        <p class="font-bold text-lg mb-3">Vocal {{ group.vowel }}</p>
+        <div class="grid sm:grid-cols-2 gap-3">
+            {% for c in group.combos %}
+            <div class="border rounded-lg p-3">
+                <div class="flex items-center gap-2 mb-1">
+                    <span class="font-bold text-indigo-700">{{ c.combo }}</span>
+                    <span class="text-xs text-slate-500">{{ c.sound }}</span>
+                </div>
+                <div class="flex flex-wrap gap-2 mb-1">
+                    {% for word in c.examples %}
+                    <button type="button" onclick='speak({{ word|tojson }})'
+                        class="bg-amber-100 text-amber-700 px-2 py-1 rounded text-sm hover:bg-amber-200">
+                        {{ word }}
+                    </button>
+                    {% endfor %}
+                </div>
+                {% if c.hiato_example %}
+                <p class="text-xs text-rose-600 italic">Excepcion en hiato: {{ c.hiato_example }}</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="text-xl font-bold mb-3">5. Sonidos dificiles para hispanohablantes</h2>
 <div class="grid gap-3">
     {% for item in sounds %}
     <div class="bg-white rounded-lg shadow p-4">

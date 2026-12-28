@@ -4,7 +4,7 @@ libre."""
 from fastapi import APIRouter, Request
 
 from paths import templates
-from phonics_data import ALPHABET, SOUNDS, SYLLABLES, VOWELS
+from phonics_data import ALPHABET, DIPHTHONGS, SOUNDS, SYLLABLES, VOWELS
 
 router = APIRouter(prefix="/phonics")
 
@@ -18,6 +18,7 @@ def phonics_page(request: Request):
             "vowels": VOWELS,
             "alphabet": ALPHABET,
             "syllables": SYLLABLES,
+            "diphthongs": DIPHTHONGS,
             "sounds": SOUNDS,
         },
     )

@@ -8,7 +8,11 @@ Orden pedagogico (de mas basico a mas fino), como se ensena a leer:
 2. ALPHABET -> el nombre de cada letra del abecedario
 3. SYLLABLES -> silabario consonante+vocal (ba, be, bi, bo, bu...), igual
    a como se ensena a leer en espanol, para practicar "unir sonidos"
-4. SOUNDS   -> sonidos dificiles especificos para hispanohablantes
+4. DIPHTHONGS -> combinaciones de 2 vocales juntas, agrupadas por la
+   primera vocal (ai, au, ea, ee, oa, ou...). Se marca si forman un
+   diptongo (un solo sonido, una silaba, ej. 'rain') o si en algunas
+   palabras se separan en hiato (dos silabas, ej. 'create' = cre-ate)
+5. SOUNDS   -> sonidos dificiles especificos para hispanohablantes
 """
 
 VOWELS = [
@@ -90,6 +94,60 @@ def _build_syllable_rows() -> list[dict]:
 
 
 SYLLABLES = _build_syllable_rows()
+
+# Diptongos e hiatos: combinaciones de 2 vocales juntas, agrupadas por la
+# primera vocal de la combinacion (asi se responde "para la letra A, que
+# combinaciones existen y como suenan"). En ingles, la mayoria de estas
+# combinaciones forman un DIPTONGO (un solo sonido deslizante, una sola
+# silaba). Algunas, en ciertas palabras especificas, se separan en HIATO
+# (dos vocales en silabas distintas) -- esos casos se marcan aparte con
+# un ejemplo, para que quede claro que es la excepcion, no la regla.
+DIPHTHONGS = [
+    {
+        "vowel": "A",
+        "combos": [
+            {"combo": "ai", "sound": "diptongo 'ei', como la 'ei' de 'reina' en espanol", "examples": ["rain", "wait", "mail"], "hiato_example": ""},
+            {"combo": "ay", "sound": "diptongo 'ei', igual que 'ai' pero al final de palabra", "examples": ["day", "play", "say"], "hiato_example": ""},
+            {"combo": "au", "sound": "diptongo 'o' abierta y larga, como bostezando", "examples": ["author", "because", "caught"], "hiato_example": ""},
+            {"combo": "aw", "sound": "diptongo 'o' abierta y larga, igual que 'au'", "examples": ["saw", "draw", "law"], "hiato_example": ""},
+        ],
+    },
+    {
+        "vowel": "E",
+        "combos": [
+            {"combo": "ea", "sound": "normalmente diptongo 'i' larga, a veces 'e' corta", "examples": ["tea", "read", "bread"], "hiato_example": "create (cre-ate, dos silabas separadas)"},
+            {"combo": "ee", "sound": "diptongo 'i' larga y sostenida", "examples": ["see", "tree", "sheep"], "hiato_example": ""},
+            {"combo": "ei", "sound": "normalmente diptongo 'ei', a veces 'i' larga", "examples": ["eight", "receive", "their"], "hiato_example": ""},
+            {"combo": "ey", "sound": "diptongo 'ei', como en 'they'", "examples": ["they", "grey", "hey"], "hiato_example": ""},
+            {"combo": "ew", "sound": "diptongo 'iu', como en 'you'", "examples": ["new", "few", "grew"], "hiato_example": ""},
+        ],
+    },
+    {
+        "vowel": "I",
+        "combos": [
+            {"combo": "ie", "sound": "normalmente diptongo 'i' larga o 'ai'", "examples": ["piece", "pie", "friend"], "hiato_example": "science (sci-ence, dos silabas separadas)"},
+            {"combo": "igh", "sound": "diptongo 'ai', como en 'light'", "examples": ["light", "night", "high"], "hiato_example": ""},
+        ],
+    },
+    {
+        "vowel": "O",
+        "combos": [
+            {"combo": "oa", "sound": "normalmente diptongo 'ou' larga", "examples": ["boat", "road", "coach"], "hiato_example": "poem (po-em, dos silabas separadas)"},
+            {"combo": "oi", "sound": "diptongo 'oi', como en 'coin'", "examples": ["coin", "voice", "point"], "hiato_example": ""},
+            {"combo": "oy", "sound": "diptongo 'oi', igual que 'oi' pero al final de palabra", "examples": ["boy", "toy", "enjoy"], "hiato_example": ""},
+            {"combo": "oo", "sound": "normalmente 'u' larga, a veces 'u' corta", "examples": ["moon", "food", "book"], "hiato_example": ""},
+            {"combo": "ou", "sound": "normalmente diptongo 'au', a veces 'u' larga o 'a' corta", "examples": ["out", "house", "soup"], "hiato_example": ""},
+            {"combo": "ow", "sound": "normalmente diptongo 'au', a veces 'ou' larga", "examples": ["cow", "now", "snow"], "hiato_example": ""},
+        ],
+    },
+    {
+        "vowel": "U",
+        "combos": [
+            {"combo": "ue", "sound": "normalmente diptongo 'u' larga", "examples": ["blue", "true", "glue"], "hiato_example": "fuel (fu-el, dos silabas separadas)"},
+            {"combo": "ui", "sound": "normalmente diptongo 'u' larga", "examples": ["fruit", "juice", "suit"], "hiato_example": "ruin (ru-in, dos silabas separadas)"},
+        ],
+    },
+]
 
 SOUNDS = [
     {"title": "El sonido TH sin voz (th en 'think')", "explanation": "Se hace poniendo la punta de la lengua entre los dientes y soplando aire, sin usar la voz. No existe en espanol.", "example_words": ["think", "thanks", "three"], "tip": "muerde suavemente la lengua y sopla"},
