@@ -1,15 +1,21 @@
 # Ingles Fluido
 
-App local para practicar ingles hablado todos los dias: frases por nivel
-CEFR (A1 a C2), pronunciacion, comprension auditiva y dialogos guiados.
-Corre en tu PC, se abre en el navegador, guarda tu progreso en un archivo
-SQLite local (`data.db`).
+App para practicar ingles hablado todos los dias: desde la fonetica basica
+hasta conversacion avanzada, por niveles CEFR (0, A1 a C2), pronunciacion,
+comprension auditiva y dialogos guiados. Se abre en el navegador, guarda
+tu progreso en un archivo SQLite.
 
 ## Que incluye
 
-- **Practicar**: tarjetas de frases con repeticion espaciada (como Anki).
-  Cada frase tiene el significado en espanol, un ejemplo de uso y, si aplica,
-  una nota de uso (modismos, registro formal/informal, etc).
+- **Fonetica** (antes de empezar): el alfabeto completo y los sonidos mas
+  dificiles para hispanohablantes (TH, R, V vs B, etc.), con audio y
+  explicacion en espanol.
+- **Practicar**: tarjetas de frases con repeticion espaciada (como Anki),
+  organizadas en 7 niveles (0, A1, A2, B1, B2, C1, C2). El nivel 0 cubre
+  los fundamentos absolutos (numeros, colores, dias, familia, verbos
+  basicos) para alguien que arranca de cero. El banco tiene 333 frases
+  en total. Cada frase tiene el significado en espanol, un ejemplo de uso
+  y, si aplica, una nota de uso (modismos, registro formal/informal, etc).
 - **Escuchar**: quiz de comprension auditiva (se reproduce la frase en
   ingles y eliges el significado correcto en espanol entre 4 opciones).
 - **Hablar**: el navegador te escucha por el microfono y te compara contra

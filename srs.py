@@ -7,7 +7,7 @@ el mismo motor de memoria en vez de tener 3 sistemas de puntaje distintos.
 from datetime import date, timedelta
 import sqlite3
 
-LEVELS = ["A1", "A2", "B1", "B2", "C1", "C2"]
+LEVELS = ["0", "A1", "A2", "B1", "B2", "C1", "C2"]
 
 # dias hasta la proxima revision segun la "caja" de Leitner (0 a 6)
 BOX_INTERVAL_DAYS = {0: 0, 1: 1, 2: 2, 3: 4, 4: 7, 5: 15, 6: 30}

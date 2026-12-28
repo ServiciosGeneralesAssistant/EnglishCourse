@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Fonetica - Ingles Fluido{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">Antes de empezar: fonetica</h1>
+<p class="text-slate-500 mb-6">
+    Aprende a producir los sonidos del ingles antes de memorizar frases.
+    Toca "Escuchar" en cada palabra y repitela en voz alta varias veces,
+    tratando de imitar el sonido exacto.
+</p>
+
+<h2 class="text-xl font-bold mb-3">El alfabeto</h2>
+<div class="grid gap-3 mb-8">
+    {% for item in alphabet %}
+    <div class="bg-white rounded-lg shadow p-4">
+        <p class="font-bold text-lg mb-1">{{ item.title }}</p>
+        <p class="text-sm text-slate-600 mb-2">{{ item.explanation }}</p>
+        {% if item.tip %}
+        <p class="text-sm text-indigo-600 italic mb-2">Tip: {{ item.tip }}</p>
+        {% endif %}
+        <div class="flex flex-wrap gap-2">
+            {% for word in item.example_words %}
+            <button type="button" onclick="speak({{ word|tojson }})"
+                class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-sm hover:bg-indigo-200">
+                {{ word }}
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<h2 class="text-xl font-bold mb-3">Sonidos dificiles para hispanohablantes</h2>
+<div class="grid gap-3">
+    {% for item in sounds %}
+    <div class="bg-white rounded-lg shadow p-4">
+        <p class="font-bold text-lg mb-1">{{ item.title }}</p>
+        <p class="text-sm text-slate-600 mb-2">{{ item.explanation }}</p>
+        {% if item.tip %}
+        <p class="text-sm text-indigo-600 italic mb-2">Tip: {{ item.tip }}</p>
+        {% endif %}
+        <div class="flex flex-wrap gap-2">
+            {% for word in item.example_words %}
+            <button type="button" onclick="speak({{ word|tojson }})"
+                class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-lg text-sm hover:bg-emerald-200">
+                {{ word }}
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

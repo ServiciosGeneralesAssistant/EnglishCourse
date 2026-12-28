@@ -29,7 +29,7 @@ CREATE TABLE IF NOT EXISTS progress (
 
 CREATE TABLE IF NOT EXISTS user_stats (
     id INTEGER PRIMARY KEY CHECK (id = 1),
-    current_level TEXT NOT NULL DEFAULT 'A2',
+    current_level TEXT NOT NULL DEFAULT '0',
     streak INTEGER NOT NULL DEFAULT 0,
     xp INTEGER NOT NULL DEFAULT 0,
     last_practice_date TEXT
@@ -57,6 +57,6 @@ def init_schema(conn: sqlite3.Connection) -> None:
     conn.execute(
         """INSERT OR IGNORE INTO user_stats
            (id, current_level, streak, xp, last_practice_date)
-           VALUES (1, 'A2', 0, 0, NULL)"""
+           VALUES (1, '0', 0, 0, NULL)"""
     )
     conn.commit()
