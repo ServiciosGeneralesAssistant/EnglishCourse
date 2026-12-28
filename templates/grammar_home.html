@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Gramatica - Ingles Fluido{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">Gramatica activa</h1>
+<p class="text-slate-500 mb-6">
+    Los auxiliares/modales y los tiempos verbales son la columna vertebral
+    para armar y responder preguntas en cualquier conversacion.
+</p>
+<div class="grid gap-4 sm:grid-cols-2">
+    <a href="/grammar/modals" class="block bg-white rounded-lg shadow p-5 hover:shadow-md">
+        <h2 class="font-bold text-lg mb-1">Verbos modales / auxiliares</h2>
+        <p class="text-sm text-slate-500">Can, could, may, might, must, have to, should, would, will, shall, need to: cuando y como se usa cada uno.</p>
+    </a>
+    <a href="/grammar/tenses" class="block bg-white rounded-lg shadow p-5 hover:shadow-md">
+        <h2 class="font-bold text-lg mb-1">Tiempos verbales</h2>
+        <p class="text-sm text-slate-500">Como armar afirmaciones, negaciones y preguntas (si/no y Wh-) en los tiempos verbales principales.</p>
+    </a>
+</div>
+{% endblock %}

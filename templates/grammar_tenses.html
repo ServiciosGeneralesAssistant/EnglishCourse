@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Tiempos verbales - Ingles Fluido{% endblock %}
+{% block content %}
+<a href="/grammar" class="text-sm text-indigo-700 hover:underline">&larr; Volver a gramatica</a>
+<h1 class="text-2xl font-bold mb-4 mt-2">Tiempos verbales: afirmar, negar y preguntar</h1>
+
+<div class="grid gap-4">
+    {% for t in tenses %}
+    <div class="bg-white rounded-lg shadow p-5">
+        <h2 class="text-xl font-bold">{{ t.name }}</h2>
+        <p class="text-sm text-slate-500 mb-3">{{ t.name_es }} &mdash; {{ t.use_es }}</p>
+
+        {% for label, text in [("Afirmacion", t.affirmative), ("Negacion", t.negative), ("Pregunta si/no", t.yes_no_question), ("Respuesta corta", t.short_answer), ("Pregunta Wh-", t.wh_question), ("Respuesta Wh-", t.wh_answer)] %}
+        <div class="border-t pt-2 mt-2 first:border-t-0 first:pt-0 first:mt-0">
+            <p class="text-xs text-slate-400 uppercase tracking-wide">{{ label }}</p>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+                <p class="font-medium">{{ text }}</p>
+                <button type="button" onclick='speak({{ text|tojson }})'
+                    class="shrink-0 bg-indigo-100 text-indigo-700 px-2 py-1 rounded text-xs hover:bg-indigo-200">
+                    Escuchar
+                </button>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

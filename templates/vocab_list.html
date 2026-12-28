@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Vocabulario - Ingles Fluido{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">Vocabulario activo</h1>
+<p class="text-slate-500 mb-6">
+    Los verbos, adjetivos y conectores de mas alto uso en ingles cotidiano,
+    con significado, ejemplo y audio. Para los verbos irregulares se
+    muestran sus 3 formas (base - pasado - participio).
+</p>
+
+{% for cat in categories %}
+<h2 class="text-lg font-bold mt-6 mb-2 capitalize">{{ cat.name }}s ({{ cat.words|length }})</h2>
+<div class="grid gap-2 sm:grid-cols-2">
+    {% for w in cat.words %}
+    <div class="bg-white rounded-lg shadow p-3">
+        <div class="flex items-center justify-between gap-2">
+            <p class="font-bold">{{ w.word }}{% if w.forms %} <span class="font-normal text-slate-400 text-sm">({{ w.forms }})</span>{% endif %}</p>
+            <button type="button" onclick='speak({{ w.word|tojson }})'
+                class="shrink-0 bg-indigo-100 text-indigo-700 px-2 py-1 rounded text-xs hover:bg-indigo-200">
+                Escuchar
+            </button>
+        </div>
+        <p class="text-sm text-slate-500 mb-1">{{ w.meaning_es }}</p>
+        <div class="flex items-center justify-between gap-2">
+            <p class="text-sm italic">{{ w.example_en }}</p>
+            <button type="button" onclick='speak({{ w.example_en|tojson }})'
+                class="shrink-0 bg-slate-100 text-slate-600 px-2 py-1 rounded text-xs hover:bg-slate-200">
+                &#128266;
+            </button>
+        </div>
+        <p class="text-xs text-slate-400">{{ w.example_es }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+{% endblock %}
