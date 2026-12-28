@@ -1,5 +1,56 @@
 # Como publicar la app gratis para usarla desde cualquier dispositivo
 
+## Opcion recomendada: Render (mas simple, deploy automatico desde GitHub)
+
+Esto es lo mas parecido a "apretar un boton": conectas tu repo de GitHub una
+sola vez y Render arma todo solo (lee el archivo `render.yaml` que ya esta
+en el repo). Cada vez que se actualice el codigo en GitHub, Render lo
+redespliega solo, sin que tengas que tocar nada.
+
+### Pasos
+
+1. Anda a https://render.com y registrate con **"Sign up with GitHub"**
+   (entras con tu cuenta de GitHub, no hace falta otra contrasena).
+2. Autoriza a Render a ver tus repos (podes limitarlo solo al repo
+   `EnglishCourse` si te lo ofrece).
+3. En el dashboard de Render, click en **"New +"** (arriba a la derecha) ->
+   **"Blueprint"**.
+4. Elegi el repo `ServiciosGeneralesAssistant/EnglishCourse`.
+5. Render va a leer el archivo `render.yaml` y mostrarte el servicio
+   `ingles-fluido` ya configurado (plan Free, Python). Click **"Apply"** /
+   **"Create New Resources"**.
+6. Esperar unos minutos mientras hace el primer build (vas a ver logs en
+   vivo, como una consola).
+7. Cuando termine, arriba te da una URL publica tipo:
+   ```
+   https://ingles-fluido.onrender.com
+   ```
+   Esa es tu app, abrila desde cualquier dispositivo.
+
+### Avisos honestos sobre el plan gratis de Render
+
+- **Se "duerme" por inactividad**: si nadie la visita por un rato, el
+  servidor se apaga solo. La primera vez que la abris despues de eso,
+  tarda unos 30-50 segundos en "despertar" (se ve una pantalla en blanco
+  o cargando, es normal, solo esperar).
+- **El progreso (racha, XP, nivel) vive en el disco del servidor**, que en
+  el plan gratis no esta 100% garantizado a largo plazo: se mantiene
+  mientras el servicio siga activo normalmente, pero si en algun momento
+  yo actualizo el codigo y hay que redesplegar, el progreso se reinicia
+  (vuelve a sembrar las 116 frases desde cero). No va a pasar seguido,
+  pero es la unica forma de que esto sea 100% gratis sin complicarse con
+  bases de datos externas.
+
+## Alternativa: PythonAnywhere (mas manual, pero con disco mas estable)
+
+Si en algun momento queres mas estabilidad de almacenamiento y no te
+molesta la configuracion manual (consola Bash, archivo WSGI), esta la
+opcion de PythonAnywhere, mas abajo en este documento.
+
+---
+
+# Guia PythonAnywhere (opcion alternativa)
+
 Esto usa **GitHub** (para guardar el codigo) + **PythonAnywhere** (hosting
 gratis de por vida, sin tarjeta de credito, con almacenamiento persistente
 para que tu progreso no se borre). Resultado final: una URL publica tipo

@@ -1,0 +1,13 @@
+# Blueprint de Render: con este archivo, Render arma todo el servicio
+# automaticamente al conectar el repo (nada de configurar comandos a mano).
+services:
+  - type: web
+    name: ingles-fluido
+    env: python
+    region: oregon
+    plan: free
+    buildCommand: "pip install -r requirements.txt && python init_db.py"
+    startCommand: "uvicorn main:app --host 0.0.0.0 --port $PORT"
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
