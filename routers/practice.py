@@ -1,12 +1,11 @@
 """Flashcards con repeticion espaciada: el modo de practica principal."""
 from fastapi import APIRouter, Request, Form
-from fastapi.templating import Jinja2Templates
 
 from database import get_connection
+from paths import templates
 from srs import record_review
 
 router = APIRouter(prefix="/practice")
-templates = Jinja2Templates(directory="templates")
 
 
 def _fetch_next_phrase(conn, current_level):

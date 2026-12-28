@@ -4,11 +4,12 @@ from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
 from database import get_connection, init_schema
+from paths import STATIC_DIR
 from routers import dashboard, practice, listening, speaking, levels, conversations
 
 app = FastAPI(title="Ingles Fluido")
 
-app.mount("/static", StaticFiles(directory="static"), name="static")
+app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
 
 app.include_router(dashboard.router)
 app.include_router(practice.router)

@@ -3,13 +3,12 @@ API) y el servidor compara el texto reconocido contra la frase objetivo."""
 from datetime import datetime
 
 from fastapi import APIRouter, Request, Form
-from fastapi.templating import Jinja2Templates
 
 from database import get_connection
+from paths import templates
 from srs import record_review, score_to_grade
 
 router = APIRouter(prefix="/speaking")
-templates = Jinja2Templates(directory="templates")
 
 
 @router.get("")

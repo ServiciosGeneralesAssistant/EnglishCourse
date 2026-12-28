@@ -1,12 +1,11 @@
 """Mapa de niveles: cuanto llevas dominado de cada nivel CEFR."""
 from fastapi import APIRouter, Request
-from fastapi.templating import Jinja2Templates
 
 from database import get_connection
+from paths import templates
 from srs import level_overview
 
 router = APIRouter(prefix="/levels")
-templates = Jinja2Templates(directory="templates")
 
 
 @router.get("")

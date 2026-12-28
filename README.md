@@ -56,6 +56,11 @@ XP y nivel, pero el banco de frases se vuelve a sembrar igual.
   conversaciones reales por semana (tutor de iTalki/Preply o intercambio
   de idiomas). Ver `PLAN_3_MESES.md` para el combo completo.
 
+## Usarla desde cualquier dispositivo (gratis)
+
+Ver `DEPLOY.md` para publicarla gratis en internet (GitHub + PythonAnywhere)
+y poder abrirla desde el celular u otra PC sin estar en la misma red.
+
 ## Stack
 
 FastAPI + Jinja2 + HTMX + Tailwind (CDN) + SQLite. Sin frameworks de

@@ -3,13 +3,12 @@ usuario elige el significado correcto en español entre varias opciones."""
 import random
 
 from fastapi import APIRouter, Request, Form
-from fastapi.templating import Jinja2Templates
 
 from database import get_connection
+from paths import templates
 from srs import record_review
 
 router = APIRouter(prefix="/listening")
-templates = Jinja2Templates(directory="templates")
 
 
 def _build_question(conn, current_level):

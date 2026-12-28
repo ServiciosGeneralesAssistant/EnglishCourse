@@ -1,12 +1,11 @@
 """Pantalla principal: estadisticas, racha, XP y acceso rapido."""
 from fastapi import APIRouter, Request
-from fastapi.templating import Jinja2Templates
 
 from database import get_connection
+from paths import templates
 from srs import level_overview
 
 router = APIRouter()
-templates = Jinja2Templates(directory="templates")
 
 
 @router.get("/")
