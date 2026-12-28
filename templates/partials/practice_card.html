@@ -1,8 +1,12 @@
 {% if phrase is none %}
 <div class="bg-white rounded-lg shadow p-8 text-center">
-    <p class="text-xl font-semibold mb-2">Todo al dia</p>
+    <p class="text-xl font-semibold mb-2">{% if level %}Dominaste todo el nivel {{ level }} por ahora{% else %}Todo al dia{% endif %}</p>
     <p class="text-slate-500">No tienes tarjetas pendientes ahora mismo. Volve mas tarde o probá Escuchar / Hablar.</p>
+    {% if level %}
+    <a href="/levels/{{ level }}" class="inline-block mt-4 text-indigo-700 font-semibold hover:underline">Ver el nivel {{ level }}</a>
+    {% else %}
     <a href="/" class="inline-block mt-4 text-indigo-700 font-semibold hover:underline">Volver al panel</a>
+    {% endif %}
 </div>
 {% else %}
 {% if leveled_up %}
@@ -39,6 +43,7 @@
         <form hx-post="/practice/answer" hx-target="#card-container" hx-swap="innerHTML">
             <input type="hidden" name="phrase_id" value="{{ phrase['id'] }}">
             <input type="hidden" name="grade" value="{{ grade }}">
+            {% if level %}<input type="hidden" name="level" value="{{ level }}">{% endif %}
             <button type="submit" class="w-full {{ color }} text-white py-2 rounded-lg font-semibold text-sm hover:opacity-90">{{ label }}</button>
         </form>
         {% endfor %}

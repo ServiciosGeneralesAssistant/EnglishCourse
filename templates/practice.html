@@ -1,8 +1,8 @@
 {% extends "base.html" %}
 {% block title %}Practicar - Ingles Fluido{% endblock %}
 {% block content %}
-<h1 class="text-2xl font-bold mb-4">Practicar frases</h1>
-<div id="card-container" hx-get="/practice/next" hx-trigger="load" hx-swap="innerHTML">
+<h1 class="text-2xl font-bold mb-4">Practicar frases{% if level %} - Nivel {{ level }}{% endif %}</h1>
+<div id="card-container" hx-get="/practice/next{% if level %}?level={{ level }}{% endif %}" hx-trigger="load" hx-swap="innerHTML">
     <p class="text-slate-500">Cargando...</p>
 </div>
 {% endblock %}

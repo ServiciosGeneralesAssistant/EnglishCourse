@@ -1,19 +1,46 @@
 // --- Pronunciacion (texto a voz) -------------------------------------
+// Chrome tiene dos bugs conocidos con speechSynthesis:
+// 1) getVoices() devuelve [] hasta que dispara el evento "voiceschanged",
+//    asi que cacheamos las voces apenas esten disponibles.
+// 2) el motor de audio se "duerme" tras ~15s sin uso y el siguiente
+//    speak() no suena; lo resolvemos con pausa/resume periodico.
+let _cachedVoices = [];
+function _loadVoices() {
+    _cachedVoices = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
+}
+if (window.speechSynthesis) {
+    _loadVoices();
+    window.speechSynthesis.onvoiceschanged = _loadVoices;
+    setInterval(() => {
+        if (window.speechSynthesis.speaking) {
+            window.speechSynthesis.pause();
+            window.speechSynthesis.resume();
+        }
+    }, 10000);
+}
+
 function speak(text) {
     if (!window.speechSynthesis) {
         alert("Tu navegador no soporta audio. Proba con Chrome o Edge.");
         return;
     }
     window.speechSynthesis.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    utterance.lang = "en-US";
-    utterance.rate = 0.92;
-    const voices = window.speechSynthesis.getVoices();
-    const englishVoice = voices.find((v) => v.lang && v.lang.startsWith("en"));
-    if (englishVoice) {
-        utterance.voice = englishVoice;
-    }
-    window.speechSynthesis.speak(utterance);
+    // pequeno delay: cancel() es asincrono, hablar de inmediato a veces
+    // hace que el navegador se "coma" el audio nuevo.
+    setTimeout(() => {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "en-US";
+        utterance.rate = 0.85;
+        const voices = _cachedVoices.length ? _cachedVoices : window.speechSynthesis.getVoices();
+        const englishVoice = voices.find((v) => v.lang && v.lang.startsWith("en"));
+        if (englishVoice) {
+            utterance.voice = englishVoice;
+        }
+        utterance.onerror = (event) => {
+            console.error("Error de pronunciacion:", event.error);
+        };
+        window.speechSynthesis.speak(utterance);
+    }, 60);
 }
 
 // --- Similitud de texto (para puntuar pronunciacion) ------------------

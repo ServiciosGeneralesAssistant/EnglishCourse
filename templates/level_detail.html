@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Nivel {{ level }} - Ingles Fluido{% endblock %}
+{% block content %}
+<div class="flex items-center justify-between mb-2 flex-wrap gap-2">
+    <h1 class="text-2xl font-bold">Nivel {{ level }}: todo lo que tenes que dominar</h1>
+    <a href="/practice?level={{ level }}"
+        class="bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold text-sm hover:bg-indigo-800">
+        Practicar este nivel
+    </a>
+</div>
+<p class="text-slate-500 mb-6 text-sm">
+    Esta es la lista completa de frases de este nivel, agrupadas por tema.
+    <span class="inline-block px-2 py-0.5 rounded bg-slate-200 text-slate-600">Nueva</span>
+    = todavia no la practicaste,
+    <span class="inline-block px-2 py-0.5 rounded bg-amber-200 text-amber-700">En progreso</span>
+    = la estas repasando,
+    <span class="inline-block px-2 py-0.5 rounded bg-emerald-200 text-emerald-700">Dominada</span>
+    = ya la sabes bien.
+</p>
+
+{% for category, phrases in categories.items() %}
+<h2 class="text-lg font-bold mb-2 capitalize">{{ category }}</h2>
+<div class="grid gap-2 mb-6">
+    {% for phrase in phrases %}
+    <div class="bg-white rounded-lg shadow p-4">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+            <div class="flex-1 min-w-[200px]">
+                <p class="font-semibold">{{ phrase.english }}</p>
+                <p class="text-sm text-slate-600">{{ phrase.spanish }}</p>
+                {% if phrase.example_en %}
+                <p class="text-xs text-slate-400 mt-1">{{ phrase.example_en }} &mdash; {{ phrase.example_es }}</p>
+                {% endif %}
+                {% if phrase.notes %}
+                <p class="text-xs text-indigo-600 italic mt-1">{{ phrase.notes }}</p>
+                {% endif %}
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                {% if phrase.status == "nueva" %}
+                <span class="text-xs px-2 py-0.5 rounded bg-slate-200 text-slate-600">Nueva</span>
+                {% elif phrase.status == "en_progreso" %}
+                <span class="text-xs px-2 py-0.5 rounded bg-amber-200 text-amber-700">En progreso</span>
+                {% else %}
+                <span class="text-xs px-2 py-0.5 rounded bg-emerald-200 text-emerald-700">Dominada</span>
+                {% endif %}
+                <button type="button" onclick='speak({{ phrase.english|tojson }})'
+                    class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-lg text-sm hover:bg-indigo-200">
+                    Escuchar
+                </button>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endfor %}
+
+<a href="/levels" class="inline-block mt-2 text-indigo-700 font-semibold hover:underline">Volver al mapa de niveles</a>
+{% endblock %}
