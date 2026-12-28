@@ -1,0 +1,4 @@
+/* ajustes minimos; el grueso del estilo viene de Tailwind por CDN */
+details summary::-webkit-details-marker {
+    color: #4338ca;
+}

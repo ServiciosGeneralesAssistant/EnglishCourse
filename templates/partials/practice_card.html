@@ -1,0 +1,47 @@
+{% if phrase is none %}
+<div class="bg-white rounded-lg shadow p-8 text-center">
+    <p class="text-xl font-semibold mb-2">Todo al dia</p>
+    <p class="text-slate-500">No tienes tarjetas pendientes ahora mismo. Volve mas tarde o probá Escuchar / Hablar.</p>
+    <a href="/" class="inline-block mt-4 text-indigo-700 font-semibold hover:underline">Volver al panel</a>
+</div>
+{% else %}
+{% if leveled_up %}
+<div class="bg-amber-100 border border-amber-400 text-amber-800 rounded-lg p-3 mb-4 text-center font-semibold">
+    Subiste de nivel! Ahora estas en {{ leveled_up }}
+</div>
+{% endif %}
+<div class="bg-white rounded-lg shadow p-8">
+    <p class="text-xs uppercase tracking-wide text-slate-400 mb-1">{{ phrase["level"] }} - {{ phrase["category"] }}</p>
+    <p class="text-2xl font-bold mb-4">{{ phrase["english"] }}</p>
+    <button type="button" onclick="speak('{{ phrase["english"]|replace("'", "\\'") }}')"
+        class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg mb-4 font-medium hover:bg-indigo-200">
+        Escuchar
+    </button>
+
+    <div id="reveal-{{ phrase['id'] }}" class="hidden border-t pt-4 mt-2">
+        <p class="text-lg text-slate-700 mb-2"><strong>Espanol:</strong> {{ phrase["spanish"] }}</p>
+        {% if phrase["example_en"] %}
+        <p class="text-sm text-slate-500 mb-1">Ejemplo: {{ phrase["example_en"] }}</p>
+        <p class="text-sm text-slate-500 mb-2">{{ phrase["example_es"] }}</p>
+        {% endif %}
+        {% if phrase["notes"] %}
+        <p class="text-sm text-indigo-600 italic">{{ phrase["notes"] }}</p>
+        {% endif %}
+    </div>
+
+    <button type="button" onclick="document.getElementById('reveal-{{ phrase['id'] }}').classList.toggle('hidden')"
+        class="block mt-4 text-sm text-slate-500 underline">
+        Mostrar / ocultar significado
+    </button>
+
+    <div class="grid grid-cols-4 gap-2 mt-6">
+        {% for grade, label, color in [("again","Otra vez","bg-red-500"), ("hard","Dificil","bg-orange-500"), ("good","Bien","bg-emerald-500"), ("easy","Facil","bg-sky-500")] %}
+        <form hx-post="/practice/answer" hx-target="#card-container" hx-swap="innerHTML">
+            <input type="hidden" name="phrase_id" value="{{ phrase['id'] }}">
+            <input type="hidden" name="grade" value="{{ grade }}">
+            <button type="submit" class="w-full {{ color }} text-white py-2 rounded-lg font-semibold text-sm hover:opacity-90">{{ label }}</button>
+        </form>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}

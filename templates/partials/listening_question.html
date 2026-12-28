@@ -1,0 +1,26 @@
+{% if target is none %}
+<div class="bg-white rounded-lg shadow p-8 text-center">
+    <p class="text-slate-500">Todavia no hay suficientes frases para armar una pregunta. Segui practicando en "Practicar" primero.</p>
+</div>
+{% else %}
+<div class="bg-white rounded-lg shadow p-8">
+    <p class="text-xs uppercase tracking-wide text-slate-400 mb-3">{{ target["level"] }}</p>
+    <button type="button" onclick="speak('{{ target["english"]|replace("'", "\\'") }}')"
+        class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg mb-6 font-medium hover:bg-indigo-200">
+        Reproducir de nuevo
+    </button>
+    <p class="text-sm text-slate-500 mb-3">Que significa la frase que escuchaste?</p>
+    <div class="grid gap-2">
+        {% for opt in options %}
+        <form hx-post="/listening/check" hx-target="#listening-container" hx-swap="innerHTML">
+            <input type="hidden" name="target_id" value="{{ target['id'] }}">
+            <input type="hidden" name="selected_id" value="{{ opt['id'] }}">
+            <button type="submit" class="w-full text-left bg-slate-100 hover:bg-indigo-100 px-4 py-3 rounded-lg">
+                {{ opt["spanish"] }}
+            </button>
+        </form>
+        {% endfor %}
+    </div>
+</div>
+<script>speak({{ target["english"]|tojson }});</script>
+{% endif %}

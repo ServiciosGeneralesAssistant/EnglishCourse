@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Panel - Ingles Fluido{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Hola de nuevo</h1>
+
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+    <div class="bg-white rounded-lg shadow p-4 text-center">
+        <p class="text-3xl font-bold text-indigo-700">{{ stats["current_level"] }}</p>
+        <p class="text-sm text-slate-500">Nivel actual</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4 text-center">
+        <p class="text-3xl font-bold text-orange-500">{{ stats["streak"] }}</p>
+        <p class="text-sm text-slate-500">Racha (dias)</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4 text-center">
+        <p class="text-3xl font-bold text-emerald-600">{{ stats["xp"] }}</p>
+        <p class="text-sm text-slate-500">XP acumulado</p>
+    </div>
+    <div class="bg-white rounded-lg shadow p-4 text-center">
+        <p class="text-3xl font-bold text-rose-500">{{ due_today }}</p>
+        <p class="text-sm text-slate-500">Tarjetas para hoy</p>
+    </div>
+</div>
+
+<div class="bg-white rounded-lg shadow p-6 mb-6">
+    <h2 class="font-semibold mb-2">Progreso por nivel</h2>
+    {% for lvl in overview %}
+    <div class="mb-2">
+        <div class="flex justify-between text-sm mb-1">
+            <span class="font-medium {% if lvl.is_current %}text-indigo-700{% endif %}">
+                {{ lvl.level }} {% if lvl.is_current %}(actual){% endif %}
+            </span>
+            <span>{{ lvl.mastered }}/{{ lvl.total }} ({{ lvl.pct }}%)</span>
+        </div>
+        <div class="w-full bg-slate-200 rounded-full h-2">
+            <div class="bg-indigo-600 h-2 rounded-full" style="width: {{ lvl.pct }}%"></div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+<div class="flex flex-wrap gap-3">
+    <a href="/practice" class="bg-indigo-700 text-white px-5 py-3 rounded-lg font-semibold hover:bg-indigo-800">Practicar frases ({{ due_today }} hoy)</a>
+    <a href="/listening" class="bg-emerald-600 text-white px-5 py-3 rounded-lg font-semibold hover:bg-emerald-700">Escuchar y elegir</a>
+    <a href="/speaking" class="bg-rose-500 text-white px-5 py-3 rounded-lg font-semibold hover:bg-rose-600">Practicar pronunciacion</a>
+    <a href="/conversations" class="bg-slate-700 text-white px-5 py-3 rounded-lg font-semibold hover:bg-slate-800">Dialogos</a>
+</div>
+{% endblock %}

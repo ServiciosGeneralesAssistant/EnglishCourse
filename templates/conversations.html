@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Conversaciones - Ingles Fluido{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">Dialogos para practicar conversacion</h1>
+<p class="text-slate-500 mb-6">
+    Lee cada linea en voz alta tratando de imitar el audio (tecnica de "shadowing").
+    Esto es para fluidez y oido; para conversacion real libre segui sumando practica con un tutor o intercambio de idiomas.
+</p>
+
+<div class="grid gap-4">
+    {% for conv in conversations %}
+    <details class="bg-white rounded-lg shadow p-5">
+        <summary class="cursor-pointer font-semibold text-lg">
+            {{ conv.title }} <span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full ml-2">{{ conv.level }}</span>
+        </summary>
+        <div class="mt-4 grid gap-3">
+            {% for line in conv.lines %}
+            <div class="flex items-start gap-3">
+                <span class="font-bold text-slate-400 w-6">{{ line.speaker }}</span>
+                <div class="flex-1">
+                    <p class="font-medium">{{ line.en }}</p>
+                    <p class="text-sm text-slate-500">{{ line.es }}</p>
+                </div>
+                <button type="button" onclick="speak({{ line.en|tojson }})"
+                    class="text-indigo-700 text-sm bg-indigo-100 px-3 py-1 rounded-lg hover:bg-indigo-200">
+                    Escuchar
+                </button>
+            </div>
+            {% endfor %}
+        </div>
+    </details>
+    {% endfor %}
+</div>
+{% endblock %}

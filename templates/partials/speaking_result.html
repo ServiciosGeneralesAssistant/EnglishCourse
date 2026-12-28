@@ -1,0 +1,31 @@
+<div class="bg-white rounded-lg shadow p-8">
+    <p class="text-2xl font-bold mb-1">{{ phrase["english"] }}</p>
+    <p class="text-slate-500 mb-4">{{ phrase["spanish"] }}</p>
+
+    <div class="mb-4">
+        <p class="text-sm text-slate-500 mb-1">Lo que el navegador entendio que dijiste:</p>
+        <p class="italic text-slate-700">"{{ heard_text or "(no se entendio nada)" }}"</p>
+    </div>
+
+    <div class="mb-6">
+        {% set pct = (score * 100) | round | int %}
+        {% if grade == "good" %}
+        <p class="text-emerald-600 font-bold">Muy bien! Pronunciacion {{ pct }}% cercana al modelo.</p>
+        {% elif grade == "hard" %}
+        <p class="text-orange-500 font-bold">Vas bien, pero practica un poco mas ({{ pct }}% de similitud).</p>
+        {% else %}
+        <p class="text-rose-600 font-bold">Intentalo de nuevo, escucha el modelo con atencion ({{ pct }}% de similitud).</p>
+        {% endif %}
+    </div>
+
+    <div class="flex gap-3">
+        <button type="button" onclick="speak({{ phrase["english"]|tojson }})"
+            class="bg-indigo-100 text-indigo-700 px-4 py-2 rounded-lg font-medium hover:bg-indigo-200">
+            Escuchar modelo de nuevo
+        </button>
+        <button hx-get="/speaking/next" hx-target="#speaking-container" hx-swap="innerHTML"
+            class="bg-indigo-700 text-white px-4 py-2 rounded-lg font-semibold hover:bg-indigo-800">
+            Siguiente frase
+        </button>
+    </div>
+</div>

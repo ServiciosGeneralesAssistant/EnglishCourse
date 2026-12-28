@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Hablar - Ingles Fluido{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">Practicar pronunciacion</h1>
+<p class="text-slate-500 mb-4">
+    Escucha el modelo, despues graba tu voz diciendo la misma frase.
+    Funciona mejor en Chrome o Edge, y el navegador te va a pedir permiso de microfono.
+</p>
+<div id="speaking-container" hx-get="/speaking/next" hx-trigger="load" hx-swap="innerHTML">
+    <p class="text-slate-500">Cargando...</p>
+</div>
+{% endblock %}

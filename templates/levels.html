@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Niveles - Ingles Fluido{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-2">Mapa de niveles (CEFR)</h1>
+<p class="text-slate-500 mb-6">
+    Subis de nivel automaticamente cuando dominas el 85% de las frases del nivel actual
+    (dominar = llegar a la caja 4 o mas en el sistema de repeticion).
+</p>
+
+<div class="grid gap-4">
+    {% for lvl in overview %}
+    <div class="bg-white rounded-lg shadow p-5 {% if not lvl.reached %}opacity-50{% endif %}">
+        <div class="flex justify-between items-center mb-2">
+            <h2 class="text-lg font-bold {% if lvl.is_current %}text-indigo-700{% endif %}">
+                {{ lvl.level }}
+                {% if lvl.is_current %}<span class="text-xs bg-indigo-100 text-indigo-700 px-2 py-1 rounded-full ml-2">Nivel actual</span>{% endif %}
+                {% if not lvl.reached %}<span class="text-xs bg-slate-200 text-slate-500 px-2 py-1 rounded-full ml-2">Todavia no llegas aqui</span>{% endif %}
+            </h2>
+            <span class="text-sm text-slate-500">{{ lvl.mastered }}/{{ lvl.total }} frases dominadas</span>
+        </div>
+        <div class="w-full bg-slate-200 rounded-full h-3">
+            <div class="bg-indigo-600 h-3 rounded-full" style="width: {{ lvl.pct }}%"></div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

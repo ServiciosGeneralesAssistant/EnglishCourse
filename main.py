@@ -1,0 +1,25 @@
+"""Punto de entrada de la app. Solo arma el servidor y conecta routers:
+toda la logica vive en los modulos correspondientes (SRP)."""
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+
+from database import get_connection, init_schema
+from routers import dashboard, practice, listening, speaking, levels, conversations
+
+app = FastAPI(title="Ingles Fluido")
+
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
+app.include_router(dashboard.router)
+app.include_router(practice.router)
+app.include_router(listening.router)
+app.include_router(speaking.router)
+app.include_router(levels.router)
+app.include_router(conversations.router)
+
+
+@app.on_event("startup")
+def startup():
+    conn = get_connection()
+    init_schema(conn)
+    conn.close()

@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Escuchar - Ingles Fluido{% endblock %}
+{% block content %}
+<h1 class="text-2xl font-bold mb-4">Comprension auditiva</h1>
+<p class="text-slate-500 mb-4">Escucha la frase y elegi su significado en espanol.</p>
+<div id="listening-container" hx-get="/listening/next" hx-trigger="load" hx-swap="innerHTML">
+    <p class="text-slate-500">Cargando...</p>
+</div>
+{% endblock %}
